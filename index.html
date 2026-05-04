@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wordsflow — 文字的形态</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="header">
+      <h1 class="title">Wordsflow</h1>
+      <p class="subtitle">输入一段文字，换几种形态看它</p>
+    </header>
+
+    <label class="field">
+      <span class="field-label">你的文字</span>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="写点什么……"></textarea>
+    </label>
+
+    <div class="mode-row" role="tablist" aria-label="展现形态">
+      <button type="button" class="mode-btn active" data-mode="book" role="tab" aria-selected="true">书页 · 扯动</button>
+      <button type="button" class="mode-btn" data-mode="beads" role="tab" aria-selected="false">珠帘 · 风动</button>
+      <button type="button" class="mode-btn" data-mode="water" role="tab" aria-selected="false">水池 · 涟漪</button>
+      <button type="button" class="mode-btn" data-mode="scatter" role="tab" aria-selected="false">点散 · 纷飞</button>
+    </div>
+
+    <div class="scatter-tools">
+      <button type="button" id="scatter-reset" class="scatter-reset" hidden>复位整齐</button>
+    </div>
+
+    <p class="hint" id="hint">在画面上按住拖动，像在扯动一张纸。</p>
+
+    <div class="canvas-wrap">
+      <canvas id="stage" aria-label="文字互动画布"></canvas>
+    </div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

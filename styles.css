@@ -1,0 +1,202 @@
+:root {
+  --paper: #faf6ef;
+  --paper-deep: #f3efe4;
+  --paper-edge: #ebe4d6;
+  --ink: #2c2824;
+  --ink-soft: #5c574e;
+  --accent: #8b7355;
+  --accent-hover: #6d5942;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Noto Serif SC", "ZCO XiaoWei", "Songti SC", Georgia, serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(255, 252, 245, 0.9), transparent 55%),
+    linear-gradient(180deg, #fdfaf4 0%, var(--paper) 35%, var(--paper-deep) 100%);
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.field-label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+textarea#input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 3px rgba(44, 40, 36, 0.06);
+  resize: vertical;
+  min-height: 7rem;
+}
+
+textarea#input:focus {
+  outline: 2px solid rgba(139, 115, 85, 0.35);
+  outline-offset: 2px;
+  border-color: rgba(139, 115, 85, 0.45);
+}
+
+.mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+}
+
+.mode-btn {
+  font: inherit;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--paper-edge);
+  background: rgba(255, 252, 245, 0.7);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.mode-btn:hover {
+  border-color: rgba(139, 115, 85, 0.35);
+  color: var(--ink);
+}
+
+.mode-btn.active {
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.95), rgba(247, 240, 228, 0.95));
+  color: var(--ink);
+  border-color: rgba(139, 115, 85, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(44, 40, 36, 0.08);
+}
+
+.scatter-tools {
+  display: flex;
+  justify-content: center;
+  margin: -0.25rem 0 0.5rem;
+  min-height: 2rem;
+}
+
+.scatter-reset {
+  font: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(139, 115, 85, 0.45);
+  background: rgba(255, 252, 245, 0.95);
+  color: var(--accent-hover);
+  cursor: pointer;
+}
+
+.scatter-reset:hover {
+  border-color: var(--accent-hover);
+  color: var(--ink);
+}
+
+.hint {
+  text-align: center;
+  margin: 0 0 0.85rem;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.canvas-wrap {
+  border-radius: 8px;
+  border: 1px solid var(--paper-edge);
+  background: linear-gradient(160deg, #fffcf6 0%, #faf5eb 48%, #f4efe3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 12px rgba(44, 40, 36, 0.07),
+    0 8px 28px rgba(44, 40, 36, 0.04);
+  overflow: hidden;
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+  touch-action: none;
+  cursor: grab;
+}
+
+#stage.dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 540px) {
+  .shell {
+    padding: 1.75rem 1rem 2.25rem;
+  }
+
+  .mode-btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.75rem;
+  }
+}
